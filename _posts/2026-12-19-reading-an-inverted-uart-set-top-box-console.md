@@ -161,14 +161,22 @@ time it opens it. Without it, `sigrok-cli --scan` only lists the demo device.
 
 Only two wires, connected with the box **powered off**:
 
-```
-  Set-top box                     Logic analyzer
-  -----------                     --------------
-      G   ----------------------  GND   (connect first)
-      TX  ----------------------  CH0 / D0
-      RX      not connected
-      VCC     never connect
-```
+![Wiring from the set-top box to the logic analyzer](/assets/images/stb-uart/wiring-box-to-analyzer.png)
+_Box TX goes to the analyzer's first channel and box G to its GND. RX and VCC stay unconnected._
+
+| Box pad | Goes to | Why |
+|---|---|---|
+| **G** | Analyzer **GND** | Common ground reference. Connect it first. |
+| **TX** | Analyzer **CH1** (sigrok calls it **D0**) | The box's console output, idles at 0 V |
+| RX | nothing | Only needed to type into the console |
+| VCC | nothing | Both sides have their own power. Never connect it. |
+
+Channel labels vary between analyzers: most of these clones print
+`CH1`…`CH8` on the case, while sigrok numbers the same pins `D0`…`D7`. Use the
+first channel and pass `--channels D0` to sigrok.
+
+The analyzer then plugs into the PC over USB, where sigrok does the sampling,
+the inversion and the UART decoding.
 
 The first time, I clipped GND on while the box was running, and the analyzer
 dropped off USB in a loop of `error -71` messages until I replugged it. Wiring
