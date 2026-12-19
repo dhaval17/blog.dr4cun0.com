@@ -1,5 +1,5 @@
 ---
-title: Recovering the Flags from a Defcon 34 BBV Firmware Dump
+title: Recovering the Flags from a DEF CON 34 BBV Firmware Dump
 date: 2026-10-29 12:00:00 +0000
 categories: [Hardware, Reverse Engineering, CTF]
 tags: [defcon, bbv, bug-bounty-village, avr, firmware, ghidra, reverse-engineering, hardware-hacking]
@@ -7,7 +7,7 @@ tags: [defcon, bbv, bug-bounty-village, avr, firmware, ghidra, reverse-engineeri
 
 ## Introduction
 
-I recently spent time working through the Defcon 34 Bug Bounty Village CTF challenge in the repository [dhaval17/BBV-CTF-2026](https://github.com/dhaval17/BBV-CTF-2026). The challenge is a classic embedded security exercise: a custom board running an AVR microcontroller, a menu-based UI, and five hidden flags that are meant to be recovered without solving each hardware challenge individually.
+I recently spent time working through the DEF CON 34 Bug Bounty Village CTF challenge in the repository [dhaval17/BBV-CTF-2026](https://github.com/dhaval17/BBV-CTF-2026). The challenge is a classic embedded security exercise: a custom board running an AVR microcontroller, a menu-based UI, and five hidden flags that are meant to be recovered without solving each hardware challenge individually.
 
 The interesting part is not just that the device was vulnerable, but that the entire flag extraction path was readable from the firmware dump. This made the challenge a very good example of how “security through obscurity” fails when the underlying firmware is accessible.
 
@@ -207,7 +207,7 @@ This board is a good example of how small embedded systems can be solved by comb
 
 ## Conclusion
 
-The Defcon 34 BBV CTF repo is a great example of a compact embedded security exercise that balances real hardware interaction with practical reverse engineering. By dumping the firmware, identifying the ATmega32 architecture, reading the strings, and tracing the flag-check logic in Ghidra, the attacker can recover all five challenge flags without solving each hardware puzzle individually.
+The DEF CON 34 BBV CTF repo is a great example of a compact embedded security exercise that balances real hardware interaction with practical reverse engineering. By dumping the firmware, identifying the ATmega32 architecture, reading the strings, and tracing the flag-check logic in Ghidra, the attacker can recover all five challenge flags without solving each hardware puzzle individually.
 
 The author’s write-up in the README does a very good job of showing the full flow: from hardware reconnaissance to binary analysis to final flag extraction. It is a perfect example of how embedded challenge design can be both accessible and educational.
 

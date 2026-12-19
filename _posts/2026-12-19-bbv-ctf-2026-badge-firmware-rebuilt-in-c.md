@@ -1,5 +1,5 @@
 ---
-title: Inside the Defcon 34 BBV Badge - Rebuilding the Firmware in C
+title: Inside the DEF CON 34 BBV Badge - Rebuilding the Firmware in C
 date: 2026-12-19 12:00:00 +0530
 categories: [Hardware, Reverse Engineering, CTF]
 tags: [defcon, bbv, bug-bounty-village, avr, atmega32, firmware, ghidra, ssd1306, ws2812, reverse-engineering, hardware-hacking]
@@ -24,7 +24,7 @@ and program flow, and the badge's real screens rendered from the firmware's
 own data.
 
 ![The BBV 2026 badge](/assets/images/bbv-ctf-2026/ctf-badge-front.jpg)
-_The Bug Bounty Village badge from Defcon 34_
+_The Bug Bounty Village badge from DEF CON 34_
 
 ## From Dump to Readable C
 
@@ -243,7 +243,7 @@ _The solved badge_
 - Firmware dump, Ghidra output, the C reconstruction and the flags:
   [dhaval17/BBV-CTF-2026](https://github.com/dhaval17/BBV-CTF-2026)
 - My earlier flag-recovery write-up:
-  [Recovering the Flags from a Defcon 34 BBV Firmware Dump](/posts/defcon-34-bbv-ctf-firmware-dump-writeup/)
+  [Recovering the Flags from a DEF CON 34 BBV Firmware Dump](/posts/defcon-34-bbv-ctf-firmware-dump-writeup/)
 - ATmega32 datasheet, for the JTD timed sequence and TWI bit-rate formula:
   <https://www.microchip.com/en-us/product/atmega32>
 - SSD1306 OLED controller datasheet: <https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf>
