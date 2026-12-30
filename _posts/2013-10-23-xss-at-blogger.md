@@ -6,7 +6,7 @@ modified: 2015-12-13 09:37:34
 author: Dhaval Chauhan
 description: One fine night when I was editing my Blogger Account I found an awkward behavior. Upon digging a bit, I discovered an XSS vulnerability that could be exploited using data URIs [...]
 tags: []
-categories: []
+categories: [Security, XSS]
 permalink: /blog/xss_at_blogger/
 ---
 

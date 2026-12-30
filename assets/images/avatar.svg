@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <clipPath id="scope">
+      <circle cx="512" cy="512" r="396"/>
+    </clipPath>
+  </defs>
+  <rect width="1024" height="1024" fill="#0a0c0d"/>
+  <g clip-path="url(#scope)">
+    <path d="M182 116 V908 M248 116 V908 M314 116 V908 M380 116 V908 M446 116 V908 M578 116 V908 M644 116 V908 M710 116 V908 M776 116 V908 M842 116 V908 M116 182 H908 M116 248 H908 M116 314 H908 M116 380 H908 M116 446 H908 M116 578 H908 M116 644 H908 M116 710 H908 M116 776 H908 M116 842 H908" stroke="#104d52" stroke-width="2" fill="none"/>
+    <path d="M116 512 H908" stroke="#226065" stroke-width="2.5" fill="none"/>
+    <path d="M512 116 V908" stroke="#226065" stroke-width="2.5" fill="none"/>
+    <path d="M149.0 503 V521 M215.0 503 V521 M281.0 503 V521 M347.0 503 V521 M413.0 503 V521 M479.0 503 V521 M545.0 503 V521 M611.0 503 V521 M677.0 503 V521 M743.0 503 V521 M809.0 503 V521 M875.0 503 V521" stroke="#38a6a8" stroke-width="2" fill="none"/>
+    <path d="M116.0 578.0 H182.0 V446.0 H248.0 V578.0 H314.0 V446.0 H380.0 V578.0 H446.0 H512.0 V446.0 H578.0 H644.0 V578.0 H710.0 V446.0 H776.0 V578.0 H842.0 H908.0" stroke="#5efff2" stroke-width="14" stroke-linejoin="miter" stroke-linecap="butt" fill="none"/>
+    <circle cx="314.0" cy="578.0" r="15" fill="#ffffff"/>
+    <circle cx="710.0" cy="446.0" r="15" fill="#ffffff"/>
+  </g>
+  <circle cx="512" cy="512" r="396" fill="none" stroke="#38a6a8" stroke-width="3"/>
+</svg>

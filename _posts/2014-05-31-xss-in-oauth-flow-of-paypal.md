@@ -6,7 +6,7 @@ modified: 2014-10-02 10:35:23
 author: Dhaval Chauhan
 description: One fine night while tinkering with Paypal's REST API lead to XSS in their OAuth flow. Paypal REST API provides a simple payment solution, but analyzing the authentication revealed it was only client-side validation.
 tags: []
-categories: []
+categories: [Security, XSS]
 permalink: /blog/xss-in-oauth-flow-of-paypal/
 ---
 

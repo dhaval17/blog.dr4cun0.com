@@ -6,7 +6,7 @@ modified: 2016-03-19 09:55:30
 author: Dhaval Chauhan
 description: XMPP login was not listed in Sessions Tab. Facebook could be accessed via XMPP and can be used as messenger. Using Jabber client you can connect at chat.facebook.com:5222
 tags: []
-categories: []
+categories: [Security, Web]
 permalink: /blog/silently-using-facebook-xmpp/
 ---
 

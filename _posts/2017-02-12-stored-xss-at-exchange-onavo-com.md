@@ -5,6 +5,7 @@ date: 2017-02-12 00:02:52 +0000
 modified: 2017-02-12 00:04:05 +0000
 author: Dhaval Chauhan
 twitter: "@17haval"
+categories: [Security, XSS]
 description: "A stored XSS vulnerability found on exchange.onavo.com during security research"
 ---
 

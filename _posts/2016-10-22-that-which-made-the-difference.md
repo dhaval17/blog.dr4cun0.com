@@ -5,6 +5,7 @@ date: 2016-10-22
 published_time: 2016-10-23T03:13:32.227Z
 modified_time: 2016-10-23T03:18:18.632Z
 author: Dhaval Chauhan
+categories: [Security, Infrastructure]
 tags: [security, domain, dns, subdomain-takeover]
 ---
 

@@ -1,0 +1,209 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* Match dr4cun0.com palette: black board, teal circuitry, white pads.
+   Fonts intentionally stay at Chirpy's defaults. */
+
+:root[data-bs-theme='dark'] {
+  /* Framework color */
+  --main-bg: #0a0c0d;
+  --mask-bg: rgba(10, 12, 13, 0.72);
+  --main-border-color: #226065;
+
+  /* Common color */
+  --text-color: #eef7f6;
+  --text-muted-color: #9ab3b3;
+  --text-muted-highlight-color: #eef7f6;
+  --heading-color: #eef7f6;
+  --label-color: #9ab3b3;
+  --blockquote-border-color: #38a6a8;
+  --blockquote-text-color: #9ab3b3;
+  --link-color: #38a6a8;
+  --link-underline-color: #226065;
+  --button-bg: #0a0c0d;
+  --btn-border-color: #226065;
+  --btn-backtotop-color: #eef7f6;
+  --btn-backtotop-border-color: #226065;
+  --btn-backtotop-bg: #0a0c0d;
+  --card-header-bg: #0d1012;
+  --img-bg: #0a0c0d;
+  --menu-bg: #0a0c0d;
+  --menu-border-color: #226065;
+  --menu-active-color: #5efff2;
+  --menu-highlight-bg: rgba(56, 166, 168, 0.14);
+
+  /* Sidebar */
+  --site-title-color: #eef7f6;
+  --site-subtitle-color: #9ab3b3;
+  --sidebar-bg: #0a0c0d;
+  --sidebar-border-color: #226065;
+  --sidebar-muted-color: #9ab3b3;
+  --sidebar-active-color: #5efff2;
+  --sidebar-hover-bg: rgba(56, 166, 168, 0.14);
+  --sidebar-btn-bg: #0a0c0d;
+  --sidebar-btn-color: #9ab3b3;
+  --avatar-border-color: #38a6a8;
+
+  /* Topbar */
+  --topbar-bg: rgba(10, 12, 13, 0.94);
+  --topbar-text-color: #eef7f6;
+  --search-border-color: #226065;
+  --search-icon-color: #9ab3b3;
+  --input-focus-border-color: #5efff2;
+
+  /* Home page */
+  --post-list-text-color: #eef7f6;
+  --btn-patinator-text-color: #eef7f6;
+  --btn-paginator-hover-color: #182023;
+
+  /* Posts */
+  --toc-highlight: #5efff2;
+  --toc-popup-border-color: #226065;
+  --tag-hover: #104d52;
+  --tb-odd-bg: #0f1315;
+  --tb-even-bg: #0a0c0d;
+  --tb-border-color: #226065;
+  --btn-share-color: #9ab3b3;
+  --btn-share-hover-color: #5efff2;
+  --card-bg: #0a0c0d;
+  --card-hover-bg: #13181a;
+  --card-shadow: rgba(0, 0, 0, 0.45) 0 4px 12px 0, #226065 0 0 0 1px;
+  --kbd-wrap-color: #226065;
+  --kbd-text-color: #eef7f6;
+  --kbd-bg-color: #0e1214;
+
+  /* Tags & categories */
+  --tag-border: #226065;
+  --tag-shadow: #0a0c0d;
+  --dash-color: #226065;
+  --search-tag-bg: #0a0c0d;
+  --categories-border: #226065;
+  --categories-hover-bg: #182023;
+  --categories-icon-hover-color: #5efff2;
+
+  /* Archive */
+  --timeline-node-bg: #5efff2;
+  --timeline-color: #226065;
+  --timeline-year-dot-color: #38a6a8;
+
+  /* Code blocks & inline code */
+  --language-border-color: #226065;
+  --highlight-bg-color: #0e1214;
+  --highlighter-rouge-color: #5efff2;
+  --highlight-lineno-color: #6b8888;
+  --inline-code-bg: rgba(16, 77, 82, 0.35);
+  --code-color: #eef7f6;
+  --code-header-text-color: #9ab3b3;
+  --code-header-muted-color: #226065;
+  --code-header-icon-color: #9ab3b3;
+  --clipboard-checked-color: #5efff2;
+
+  /* Rouge hardcodes #151515 in _dark.scss; keep it close to --board */
+  .highlight,
+  .highlight .w,
+  .highlight .gh {
+    background-color: #0e1214;
+  }
+
+  .highlight .gh {
+    color: #5efff2;
+  }
+
+  /* Match selection color with dr4cun0.com */
+  ::selection {
+    background: #5efff2;
+    color: #08201f;
+    text-shadow: none;
+  }
+
+  /* Teal inline links inside posts -> crisp white on hover (overrides Chirpy's hardcoded #d2603a !important) */
+  .content a:not(.img-link) {
+    color: #38a6a8;
+    border-bottom-color: #226065;
+    text-decoration-color: #226065;
+    text-underline-offset: 0.2em;
+  }
+
+  #page-category a:hover,
+  #page-tag a:hover,
+  #access-lastmod a:hover,
+  .post-tail-wrapper .license-wrapper > a:hover,
+  .post-edit > a:hover,
+  #search-results a:hover,
+  footer a:hover,
+  #topbar #breadcrumb a:hover,
+  .post-meta a:not([class]):hover,
+  .content a:not(.img-link):hover,
+  .content a:not(.popup):hover,
+  #panel-wrapper a:hover {
+    color: #ffffff !important;
+    border-bottom-color: #ffffff;
+    text-decoration-color: #ffffff;
+  }
+
+  /* Center profile avatar, title, and subtitle cleanly in the sidebar */
+  #sidebar .profile-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  #sidebar .profile-wrapper .site-title {
+    margin-inline: auto;
+  }
+
+  #sidebar .profile-wrapper .site-subtitle {
+    height: auto;
+  }
+
+  /* Keep single clean oscilloscope ring (drop Chirpy's outer avatar border) */
+  #sidebar #avatar {
+    box-shadow: none !important;
+  }
+
+  /* Keep avatar static on hover (match Chirpy's #sidebar #avatar specificity) */
+  #sidebar #avatar img,
+  #sidebar #avatar img:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  /* Calm sidebar nav (#eef7f6 -> #ffffff on hover, active stays #5efff2) */
+  #sidebar .nav-link {
+    color: #eef7f6;
+  }
+
+  #sidebar .nav-link:hover {
+    color: #ffffff;
+  }
+
+  #sidebar .nav-item.active .nav-link {
+    color: #5efff2;
+  }
+
+  /* Frame images softly on dark mode without inverting photos or wire colors */
+  .content img {
+    border: 1px solid #226065;
+    border-radius: 6px;
+    filter: brightness(0.92);
+    transition: filter 0.2s ease;
+  }
+
+  .content img:hover {
+    filter: brightness(1);
+  }
+}

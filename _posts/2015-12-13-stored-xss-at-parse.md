@@ -5,6 +5,7 @@ date: 2015-12-13 17:25:34 +0000
 modified: 2015-12-13 17:32:03 +0000
 author: Dhaval Chauhan
 twitter: "@17haval"
+categories: [Security, XSS]
 description: "A stored XSS vulnerability found in Parse Gallery"
 ---
 

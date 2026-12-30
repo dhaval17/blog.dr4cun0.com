@@ -1,7 +1,7 @@
 ---
 title: "Building ZeroFlip: Eight Modules on a Raspberry Pi Zero 2 W in Seven Days"
 date: 2026-12-30 09:15:00 +0530
-categories: [Hardware, Embedded Systems, Security]
+categories: [Hardware, Embedded Systems]
 tags: [zeroflip, raspberry-pi, flipper-zero, badusb, badble, bluetooth, rfid, nfc, infrared, u2f, fido2, nrf24, hardware-hacking, python]
 ---
 
@@ -74,16 +74,6 @@ computers instead of just a happy-path demo:
   checks that a host is actually plugged in and configured before sending
   anything, and it reads the host's Caps Lock LED state so it can turn Caps
   Lock off while typing and put it back afterwards.
-- **Privacy and local files:** the send log saves a short hash of the payload
-  rather than the text it typed, so it never turns into a keylogger. Payloads
-  and presets you create stay on the Pi and out of git. And the USB serial
-  number switched from the current clock time (which made macOS treat every
-  reboot as a brand-new keyboard) to a salted SHA-256 hash of
-  `/etc/machine-id`.
-- **Presets and live typing:** saved presets let you fire a common payload in
-  one keypress, and live typing turns your SSH terminal into a keyboard for
-  the target machine — forwarding `Ctrl-C` to the target and using `Ctrl-]` to
-  exit.
 
 ## Days 2–3: Infrared — First Flipper Format, First Real Remote
 
@@ -125,48 +115,6 @@ Because the Pi only has one data USB port, BadUSB (peripheral mode) and BadBLE
 that switch had a surprise: commenting out a `dtoverlay=` line with `#`
 didn't stop the Pi's boot parser from reading it, so each module now removes
 the other's line cleanly.
-
-December 27 turned into a long debugging session between the `nice!nano` and a
-Windows laptop. Almost every bug only showed up on real hardware:
-
-1. **`bytes.fromhex()` doesn't exist in CircuitPython.** Every HID report hit
-   an `AttributeError`, while the handler only caught `ValueError`. At first
-   that quietly stopped `code.py` on the first keystroke; once wrapped in a
-   `try/except`, the board sent back `ERR` lines that the Pi silently threw
-   away — logging dropped payloads as `"completed"`. Writing a small
-   `unhex()` helper and failing loudly on `ERR` fixed both sides.
-2. **Connected doesn't mean listening.** CircuitPython silently drops HID
-   reports if a host hasn't subscribed to them, and gives you no flag to
-   check. The fix was a quick timing probe (`bridgectl.py check`) that sends
-   all-zero reports: a listening host waits for the radio (**8,474 µs** vs
-   **163 µs** unsubscribed on the Pi; **3.6×** vs **0.7×** control on
-   Windows).
-3. **Staying visible to new hosts.** A bonded phone reconnecting right away
-   blocked a laptop from seeing the keyboard, keeping the device name only in
-   the scan response made Windows list `"Unknown device"`, and once
-   `ble.connected` stayed `True` even with zero entries in `ble.connections`.
-   Putting the name in the main advertising packet and trusting
-   `ble.connections` cleared all three up.
-4. **The hang with no timeout.** Typing into Windows came out as
-   `"Heeeeello from Zeroflip!"` because the default Bluetooth connection
-   interval was so slow that key presses and releases landed in separate
-   events. Asking for a faster `11.25 ms` interval fixed the repeats — but
-   *reading back* the granted `connection_interval` hung CircuitPython
-   indefinitely with no timeout, requiring a USB reset through sysfs.
-5. **Measuring link drift instead of guessing.** Instead of reading that
-   broken property, `bridgectl.py interval` sends 180 empty reports and times
-   the occasional radio waits. That exposed how much the laptop's link drifted:
-   **9–10 ms** when fresh, **28 ms** later, and **58 ms** after sitting idle.
-   Spacing reports to twice the measured interval — and pressing Shift in its
-   own report before the letter (after `"This"` arrived as `"this"`) — made a
-   clear difference:
-
-   | Pacing strategy | Defective payloads |
-   | --- | --- |
-   | Unpaced | 5 of 5 |
-   | Fixed `35 ms` gap | 3 of 32 |
-   | Fixed `100 ms` gap | 0 of 20 |
-   | Measured `2×` interval gap | 0 of 12 |
 
 BadBLE wrapped up with a simulated Battery Service (picking 75–100% on boot,
 clearly documented as made up since there's no battery).
@@ -261,9 +209,6 @@ element, so it's strictly for learning and testing — not real accounts.
 The last module added an `nRF24L01+ PA+LNA` transceiver on SPI0 with `GPIO25`
 as `CE` (using `libgpiod` v2, with v1 and `RPi.GPIO` fallbacks), followed by
 updating `gen_pinout.py` and `gpio-pinout.svg`.
-
-![nRF24L01+ PA+LNA SPI0 wiring diagram](/assets/images/zeroflip/nrf24-spi-wiring.png)
-_SPI0 wiring (pins 17–24) leaves NFC I2C (GPIO2/3), RFID UART (GPIO14/15), and IR (GPIO17/18) untouched._
 
 - **Spectrum scan (`RPD >= -64 dBm`, 126 channels):** saw BLE advertising on
   `2402` (ch 37), `2426` (ch 38), and `2480 MHz` (ch 39), plus Wi-Fi ch 11

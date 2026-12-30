@@ -5,6 +5,7 @@ date: 2016-10-11 15:50:08
 modified_date: 2016-10-11 16:13:03
 author: Dhaval Chauhan
 twitter: "@17haval"
+categories: [Security, Web]
 description: "TLDR; S3 bucket was mis-configured while crossdomain.xml was lenient. So the chain of vulnerabilities threw CSRF Token out of the window."
 ---
 

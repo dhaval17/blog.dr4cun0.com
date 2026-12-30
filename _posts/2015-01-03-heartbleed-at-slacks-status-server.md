@@ -5,6 +5,7 @@ date: 2015-01-03
 published_time: 2015-01-03T16:19:00.000Z
 modified_time: 2015-12-13T09:34:51.486Z
 author: Dhaval Chauhan
+categories: [Security, Infrastructure]
 tags: [security, heartbleed, ssl, vulnerability, slack]
 ---
 
